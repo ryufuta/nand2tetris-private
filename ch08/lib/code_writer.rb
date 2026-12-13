@@ -36,6 +36,8 @@ class CodeWriter
     @file = File.open(file_path, 'w')
     @next_label_index = 0
     @file_name = File.basename(file_path, '.asm')
+    @current_function_name = ''
+    @call_count_by_caller = Hash.new(0)
     write_bootstrap unless skip_bootstrap
   end
 
@@ -106,6 +108,8 @@ class CodeWriter
   end
 
   def write_function(function_name, n_vars)
+    @current_function_name = function_name
+
     asm = "(#{function_name})\n"
     if n_vars > 0
       asm += <<~ASM
@@ -123,7 +127,48 @@ class CodeWriter
   end
 
   def write_call(function_name, n_args)
-    @file.puts('// TODO: implements call')
+    count = @call_count_by_caller[@current_function_name]
+    @file.puts(<<~ASM)
+      // push returnAddress
+      @#{@current_function_name}$ret.#{count}
+      D=A
+      #{PUSH_D}
+      // push LCL
+      @LCL
+      D=M
+      #{PUSH_D}
+      // push ARG
+      @ARG
+      D=M
+      #{PUSH_D}
+      // push THIS
+      @THIS
+      D=M
+      #{PUSH_D}
+      // push THAT
+      @THAT
+      D=M
+      #{PUSH_D}
+      // ARG = SP-5-nArgs
+      @SP
+      D=M
+      @5
+      D=D-A
+      @#{n_args}
+      D=D-A
+      @ARG
+      M=D
+      // LCL = SP
+      @SP
+      D=M
+      @LCL
+      M=D
+      // goto f
+      @#{function_name}
+      0;JMP
+      (#{@current_function_name}$ret.#{count})
+    ASM
+    @call_count_by_caller[@current_function_name] += 1
   end
 
   def write_return
@@ -188,7 +233,15 @@ class CodeWriter
   private
 
   def write_bootstrap
-    @file.puts('// TODO: implements bootstrap')
+    # SP=256
+    @file.puts(<<~ASM)
+      @256
+      D=A
+      @SP
+      M=D
+    ASM
+    # call Sys.init
+    write_call('Sys.init', 0)
   end
 
   def translate_binary_al(command)

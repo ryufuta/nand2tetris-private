@@ -1,64 +1,60 @@
-// bootstrap
-// SP=256
 @256
 D=A
 @SP
 M=D
-// call Sys.init
-  // push returnAddress
+// push returnAddress
 @$ret.0
 D=A
 @SP
 AM=M+1
 A=A-1
 M=D
-  // push LCL
+// push LCL
 @LCL
 D=M
 @SP
 AM=M+1
 A=A-1
 M=D
-  // push ARG
+// push ARG
 @ARG
 D=M
 @SP
 AM=M+1
 A=A-1
 M=D
-  // push THIS
+// push THIS
 @THIS
 D=M
 @SP
 AM=M+1
 A=A-1
 M=D
-  // push THAT
+// push THAT
 @THAT
 D=M
 @SP
 AM=M+1
 A=A-1
 M=D
-  // ARG = SP-5-nArgs
+// ARG = SP-5-nArgs
 @SP
 D=M
 @5
 D=D-A
+@0
+D=D-A
 @ARG
 M=D
-  // LCL = SP
+// LCL = SP
 @SP
 D=M
 @LCL
 M=D
-  // goto f
+// goto f
 @Sys.init
 0;JMP
-
 ($ret.0)
-
-// Sys.vm
 (Sys.init)
 @4
 D=A
@@ -66,43 +62,42 @@ D=A
 AM=M+1
 A=A-1
 M=D
-// call Main.fibonacci 1
-  // push returnAddress
+// push returnAddress
 @Sys.init$ret.0
 D=A
 @SP
 AM=M+1
 A=A-1
 M=D
-  // push LCL
+// push LCL
 @LCL
 D=M
 @SP
 AM=M+1
 A=A-1
 M=D
-  // push ARG
+// push ARG
 @ARG
 D=M
 @SP
 AM=M+1
 A=A-1
 M=D
-  // push THIS
+// push THIS
 @THIS
 D=M
 @SP
 AM=M+1
 A=A-1
 M=D
-  // push THAT
+// push THAT
 @THAT
 D=M
 @SP
 AM=M+1
 A=A-1
 M=D
-  // ARG = SP-5-nArgs
+// ARG = SP-5-nArgs
 @SP
 D=M
 @5
@@ -111,22 +106,18 @@ D=D-A
 D=D-A
 @ARG
 M=D
-  // LCL = SP
+// LCL = SP
 @SP
 D=M
 @LCL
 M=D
-  // goto f
+// goto f
 @Main.fibonacci
 0;JMP
-
 (Sys.init$ret.0)
-
 (WHILE)
 @WHILE
 0;JMP
-
-// Main.vm
 (Main.fibonacci)
 @0
 D=A
@@ -240,43 +231,42 @@ AM=M-1
 D=M
 A=A-1
 M=M-D
-// call Main.fibonacci 1  // computes fib(n-2)
-  // push returnAddress
+// push returnAddress
 @Main.fibonacci$ret.0
 D=A
 @SP
 AM=M+1
 A=A-1
 M=D
-  // push LCL
+// push LCL
 @LCL
 D=M
 @SP
 AM=M+1
 A=A-1
 M=D
-  // push ARG
+// push ARG
 @ARG
 D=M
 @SP
 AM=M+1
 A=A-1
 M=D
-  // push THIS
+// push THIS
 @THIS
 D=M
 @SP
 AM=M+1
 A=A-1
 M=D
-  // push THAT
+// push THAT
 @THAT
 D=M
 @SP
 AM=M+1
 A=A-1
 M=D
-  // ARG = SP-5-nArgs
+// ARG = SP-5-nArgs
 @SP
 D=M
 @5
@@ -285,17 +275,15 @@ D=D-A
 D=D-A
 @ARG
 M=D
-  // LCL = SP
+// LCL = SP
 @SP
 D=M
 @LCL
 M=D
-  // goto f
+// goto f
 @Main.fibonacci
 0;JMP
-
 (Main.fibonacci$ret.0)
-
 @0
 D=A
 @ARG
@@ -316,43 +304,42 @@ AM=M-1
 D=M
 A=A-1
 M=M-D
-// call Main.fibonacci 1  // computes fib(n-1)
-  // push returnAddress
+// push returnAddress
 @Main.fibonacci$ret.1
 D=A
 @SP
 AM=M+1
 A=A-1
 M=D
-  // push LCL
+// push LCL
 @LCL
 D=M
 @SP
 AM=M+1
 A=A-1
 M=D
-  // push ARG
+// push ARG
 @ARG
 D=M
 @SP
 AM=M+1
 A=A-1
 M=D
-  // push THIS
+// push THIS
 @THIS
 D=M
 @SP
 AM=M+1
 A=A-1
 M=D
-  // push THAT
+// push THAT
 @THAT
 D=M
 @SP
 AM=M+1
 A=A-1
 M=D
-  // ARG = SP-5-nArgs
+// ARG = SP-5-nArgs
 @SP
 D=M
 @5
@@ -361,17 +348,15 @@ D=D-A
 D=D-A
 @ARG
 M=D
-  // LCL = SP
+// LCL = SP
 @SP
 D=M
 @LCL
 M=D
-  // goto f
+// goto f
 @Main.fibonacci
 0;JMP
-
 (Main.fibonacci$ret.1)
-
 @SP
 AM=M-1
 D=M
