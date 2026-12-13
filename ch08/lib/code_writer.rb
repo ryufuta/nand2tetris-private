@@ -89,12 +89,12 @@ class CodeWriter
   end
 
   def write_label(label)
-    @file.puts("(#{label})")
+    @file.puts("(#{@current_function_name}$#{label})")
   end
 
   def write_goto(label)
     @file.puts(<<~ASM)
-      @#{label}
+      @#{@current_function_name}$#{label}
       0;JMP
     ASM
   end
@@ -102,7 +102,7 @@ class CodeWriter
   def write_if(label)
     @file.puts(<<~ASM)
       #{POP_TO_D}
-      @#{label}
+      @#{@current_function_name}$#{label}
       D;JNE
     ASM
   end

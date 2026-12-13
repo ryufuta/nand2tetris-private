@@ -16,7 +16,7 @@ D=M
 @R13
 A=M
 M=D
-(LOOP_START)
+($LOOP_START)
 @0
 D=A
 @ARG
@@ -96,7 +96,7 @@ M=D
 @SP
 AM=M-1
 D=M
-@LOOP_START
+@$LOOP_START
 D;JNE
 @0
 D=A
