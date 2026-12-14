@@ -1,0 +1,15 @@
+// File name: projects/1/And.hdl
+/**
+ * And gate:
+ * if (a and b) out = 1, else out = 0
+ */
+
+// a * b = ¬¬(a * b) = Not(Nand(a, b))
+CHIP And {
+    IN a, b;
+    OUT out;
+
+    PARTS:
+    Nand(a=a, b=b, out=value);
+    Not(in=value, out=out);
+}

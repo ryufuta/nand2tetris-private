@@ -1,0 +1,17 @@
+// File name: projects/1/Mux.hdl
+/**
+ * Multiplexor:
+ * if (sel = 0) out = a, else out = b
+ */
+
+// Mux(a, b, s) = a * ¬s + b * s
+CHIP Mux {
+    IN a, b, sel;
+    OUT out;
+
+    PARTS:
+    Not(in=sel, out=notS);
+    And(a=a, b=notS, out=and1);
+    And(a=b, b=sel, out=and2);
+    Or(a=and1, b=and2, out=out);
+}

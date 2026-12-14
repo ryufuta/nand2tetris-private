@@ -1,0 +1,19 @@
+// File name: projects/1/Xor.hdl
+/**
+ * Exclusive-or gate:
+ * if ((a and Not(b)) or (Not(a) and b)) out = 1, else out = 0
+ */
+
+// 真理値表から積和標準形を導くオーソドックスな解答
+// a ⊕ b = a * ¬b + ¬a * b
+CHIP Xor {
+    IN a, b;
+    OUT out;
+
+    PARTS:
+    Not(in=a, out=notA);
+    Not(in=b, out=notB);
+    And(a=a, b=notB, out=and1);
+    And(a=notA, b=b, out=and2);
+    Or(a=and1, b=and2, out=out);
+}
